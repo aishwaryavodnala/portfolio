@@ -1,32 +1,52 @@
 import React from 'react';
 import './Projects.css';
 
+const GITHUB_USER = 'aishwarya-vodnala';
+const repo = (name) => `https://github.com/${GITHUB_USER}/${name}`;
+
 const projects = [
   {
     id: 1,
-    title: 'Sepsis Detection Model',
+    title: 'JobFit – Resume-to-Job Matcher',
+    tag: 'Latest',
     description:
-      'Developed a hybrid CNN + BiLSTM model for early sepsis prediction using time-series patient data at IIT Hyderabad. Built an end-to-end data pipeline, handled severe class imbalance with resampling, and optimized classification threshold via precision-recall curves to maximize F1-score.',
-    tech: ['Python', 'TensorFlow', 'CNN-LSTM', 'BiLSTM'],
-    period: 'Nov 2025 – Feb 2026',
+      'A web app that compares a resume with a job description and gives a fit score out of 100. It finds skills in both texts, splits the job\'s skills into must-have and nice-to-have, and shows the resume line that proves each matched skill. It also lists missing skills and suggests improvements. Reads PDF resumes, saves results in SQLite, and has automated tests.',
+    tech: ['Python', 'Flask', 'Scikit-learn', 'SQLite', 'pytest'],
+    period: 'Nov 2026',
+    github: repo('jobfit'),
     live: '',
   },
   {
     id: 2,
-    title: 'HR Analytics – Attrition & Salary Loss',
+    title: 'Sepsis Early-Warning Web App',
+    tag: 'IIT Hyderabad',
     description:
-      'Built ML models to predict employee attrition and forecast salary growth. Achieved AUC-ROC of 0.93 for attrition prediction and identified 733 retainable employees (~50%), estimating $12.1M annual salary loss. Random Forest was the best regression performer (R² = 0.44, RMSE = $5,172).',
-    tech: ['Python', 'Scikit-learn', 'XGBoost', 'Random Forest'],
-    period: 'Mar 2025 – Apr 2025',
+      'A web app for doctors, built during my internship at IIT Hyderabad. Doctors log in, add patients and run standard sepsis risk scores (qSOFA, SOFA, NEWS2); each result is saved and shown on a chart so they can see if a patient is getting worse. A trained deep-learning model predicts the chance of sepsis from vital signs and lab values, and the app shows which values are outside normal limits.',
+    tech: ['Python', 'Flask', 'SQLite', 'TensorFlow'],
+    period: 'Oct 2025 – Present',
+    github: '',
     live: '',
   },
   {
     id: 3,
+    title: 'Employee Attrition Prediction',
+    tag: 'Team of 5',
+    description:
+      'Predicted which employees are likely to leave a company using IBM\'s HR dataset (1,470 employees). Compared Logistic Regression and Decision Tree models; Logistic Regression performed better (AUC 0.77 vs 0.51). Estimated the expected salary loss per department, with Sales and R&D carrying the highest risk.',
+    tech: ['Python', 'Scikit-learn', 'Pandas', 'Matplotlib'],
+    period: 'Mar 2025 – Apr 2025',
+    github: '',
+    live: '',
+  },
+  {
+    id: 4,
     title: 'Water Quality Prediction',
+    tag: 'Coursework',
     description:
       'Built a classifier to predict water potability using physicochemical parameters. Handled missing values, feature scaling, and class imbalance with SMOTE. Compared Logistic Regression (63%), SVM (66%), and XGBoost (70%), with XGBoost as the best model.',
     tech: ['Python', 'XGBoost', 'Scikit-learn', 'SMOTE'],
     period: '2024',
+    github: '',
     live: '',
   },
 ];
@@ -38,7 +58,7 @@ function Projects() {
         <span className="section-label">My Work</span>
         <h2 className="projects-title">Projects</h2>
         <p className="projects-subtitle">
-          ML models and data science projects built during my internship at IIT Hyderabad and university coursework.
+          Web apps and machine learning projects from my internship at IIT Hyderabad, my own work, and university coursework.
         </p>
       </div>
 
@@ -50,6 +70,7 @@ function Projects() {
               <div>
                 <h3 className="project-title">{project.title}</h3>
                 <span className="project-period">{project.period}</span>
+                {project.tag && <span className="project-tag">{project.tag}</span>}
               </div>
             </div>
 
@@ -61,7 +82,9 @@ function Projects() {
               ))}
             </div>
 
+            {(project.github || project.live) && (
             <div className="project-links">
+              {project.github && (
               <a
                 href={project.github}
                 target="_blank"
@@ -73,6 +96,7 @@ function Projects() {
                 </svg>
                 GitHub Repo
               </a>
+              )}
               {project.live && (
                 <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-link live-link">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -82,6 +106,7 @@ function Projects() {
                 </a>
               )}
             </div>
+            )}
           </article>
         ))}
       </div>

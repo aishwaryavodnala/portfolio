@@ -2,28 +2,29 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import './Home.css';
 
+const GITHUB_USER = 'aishwarya-vodnala';
+
 const profile = {
   name: 'Aishwarya Vodnala',
-  role: 'CS Engineer · AI/ML Enthusiast',
+  role: 'CS Engineer · Backend & AI',
   aboutMe:
-    'I am a Computer Science and Engineering student at Mahindra University, Hyderabad, with a passion for building intelligent systems and web applications. Currently interning as an AI/ML Engineer at IIT Hyderabad, where I develop and optimize machine learning models for real-world datasets. I enjoy working at the intersection of data, algorithms, and impact.',
+    'I am a final-year Computer Science student at Mahindra University, Hyderabad. I like building web apps that use machine learning to help people make decisions. At IIT Hyderabad, I am building a web app that helps doctors spot sepsis early and shows them why a patient is at risk. Most recently I built JobFit, which compares a resume with a job description and explains which skills are missing. I work mostly in Python, with Flask and SQL.',
   researchInterests: [
-    'Artificial Intelligence & Machine Learning',
-    'Deep Learning — CNN, BiLSTM, Hybrid Architectures',
-    'Healthcare & Predictive Analytics',
-    'Web Development & Full-Stack Engineering',
+    'Building AI-powered web applications',
+    'Machine learning for healthcare',
+    'Backend development with Python and Flask',
+    'Explainable AI: showing why a model made its decision',
   ],
   phone: '+91 9700562888',
   personalEmail: 'aishwarya28.vodnala@gmail.com',
   collegeEmail: 'se23ucse187@mahindrauniversity.edu.in',
   linkedin: 'https://www.linkedin.com/in/vodnala-aishwarya-865232333/',
+  github: `https://github.com/${GITHUB_USER}`,
   location: 'Hyderabad, India',
   skills: [
-    'Python', 'Java', 'C', 'C++', 'SQL', 'JavaScript',
-    'HTML5', 'CSS3', 'Flask', 'MongoDB',
-    'TensorFlow', 'PyTorch', 'Scikit-learn',
-    'NumPy', 'Pandas', 'XGBoost', 'OpenCV',
-    'Matplotlib', 'Seaborn', 'Git',
+    'Python', 'SQL', 'Flask', 'SQLite',
+    'TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy',
+    'Matplotlib', 'HTML5', 'CSS3', 'Git', 'GitHub',
   ],
   photo: `${process.env.PUBLIC_URL}/profile.jpg`,
 };
@@ -46,6 +47,7 @@ function Home() {
             <div className="hero-actions">
               <NavLink to="/projects" className="btn btn-primary">View Projects</NavLink>
               <a href={`mailto:${profile.personalEmail}`} className="btn btn-outline">Contact Me</a>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">GitHub ↗</a>
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">LinkedIn ↗</a>
             </div>
           </div>
@@ -109,7 +111,7 @@ function Home() {
             </div>
             <div className="detail-card">
               <span className="detail-label">Degree</span>
-              <span className="detail-value">B.Tech — CSE (2023–Present)</span>
+              <span className="detail-value">B.Tech — CSE (2023–2027)</span>
             </div>
           </div>
         </div>
